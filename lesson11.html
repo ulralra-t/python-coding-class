@@ -1,0 +1,175 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>11차시: 반복문 while - Python 코딩 수업</title>
+    <link rel="stylesheet" href="python-styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+
+<body data-lesson-id="11">
+    <div class="container">
+        <div class="lesson-header">
+            <div class="lesson-meta">
+                <span class="lesson-number-badge">11차시</span>
+                <a href="python-index.html" style="color: white; text-decoration: none;">← 목록으로</a>
+            </div>
+            <h1>반복문 while</h1>
+            <p>조건이 참인 동안 반복하는 while 문을 배웁니다.</p>
+        </div>
+
+        <div class="lesson-objectives">
+            <h3>📚 학습 목표</h3>
+            <ul>
+                <li>while 문의 구조를 이해한다</li>
+                <li>for와 while의 차이를 설명할 수 있다</li>
+                <li>무한 반복을 방지할 수 있다</li>
+            </ul>
+        </div>
+
+        <div class="content-grid">
+            <div class="content-section">
+                <h2>💡 핵심 개념</h2>
+
+                <h3>while 문이란?</h3>
+                <p><strong>while</strong>은 조건이 참(True)인 동안 계속 반복합니다.</p>
+
+                <div class="concept-diagram">조건이 참인가?
+                    ├─ 예 → 코드 실행 → 다시 조건 확인
+                    └─ 아니오 → 반복 종료</div>
+
+                <h3>while 문 기본 구조</h3>
+                <div class="syntax-box">
+                    <code>while 조건:<br>
+    반복할 코드<br>
+    조건을 변경하는 코드</code>
+                </div>
+
+                <p><strong>⚠️ 주의:</strong> 조건이 항상 참이면 무한 반복!</p>
+
+                <h3>예제 1: 1~10 출력</h3>
+                <div class="syntax-box">
+                    <code>i = 1<br>
+while i <= 10:<br>
+    print(i)<br>
+    i = i + 1  # 꼭 필요!</code>
+                </div>
+
+                <h3>예제 2: 카운트다운</h3>
+                <div class="syntax-box">
+                    <code>count = 5<br>
+while count > 0:<br>
+    print(count)<br>
+    count = count - 1<br>
+print("발사!")</code>
+                </div>
+
+                <h3>for vs while</h3>
+                <table style="width: 100%; border-collapse: collapse; margin: 1rem 0;">
+                    <tr style="background: var(--color-bg-elevated);">
+                        <th style="padding: 0.5rem; border: 1px solid var(--color-primary);">for</th>
+                        <th style="padding: 0.5rem; border: 1px solid var(--color-primary);">while</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);">반복 횟수가 정해짐</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);">조건에 따라 반복</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);">range() 사용</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);">조건식 사용</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="editor-container">
+                <div class="editor-header">
+                    <span class="editor-title">💻 코드 에디터</span>
+                    <div class="editor-controls">
+                        <button class="btn btn-secondary" onclick="resetCode()">↺ 초기화</button>
+                        <button class="btn btn-primary" onclick="runPythonCode()">▶ 실행</button>
+                    </div>
+                </div>
+                <textarea id="code-editor" class="code-editor"># while 문 연습
+print("=== 1부터 10까지 ===")
+i = 1
+while i <= 10:
+    print(i, end=" ")
+    i = i + 1
+
+print("\n\n=== 카운트다운 ===")
+count = 5
+while count > 0:
+    print(count)
+    count = count - 1
+print("발사!")
+</textarea>
+                <div class="output-container">
+                    <div class="output-header">📤 실행 결과</div>
+                    <pre id="output" class="output-content"></pre>
+                </div>
+                            <!-- Submit Section -->
+                <div class="submit-section">
+                    <button id="submit-btn" class="btn btn-submit" onclick="handleSubmit()">?뱾 ?쒖텧?섍린</button>
+                    <p style="color: var(--color-text-muted); font-size: 0.85rem; margin-top: 0.5rem; text-align: center;">肄붾뱶瑜??꾩꽦?????쒖텧?섎㈃ 援먯궗媛 ?뺤씤?????덉뒿?덈떎.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="exercises-section">
+            <h2>✏️ 실습 과제</h2>
+
+            <div class="exercise-item">
+                <h4>연습 1: 합계 계산</h4>
+                <p>1부터 100까지의 합을 while로 계산하세요.</p>
+                <div class="syntax-box">
+                    <code>i = 1<br>
+total = 0<br>
+while i <= 100:<br>
+    total = total + i<br>
+    i = i + 1<br>
+print("합계:", total)</code>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <h4>연습 2: 짝수만 출력</h4>
+                <p>2부터 20까지 짝수만 while로 출력하세요.</p>
+            </div>
+
+            <div class="exercise-item">
+                <h4>연습 3: 입력 받아 반복</h4>
+                <p>사용자가 0을 입력할 때까지 숫자를 계속 입력받으세요.</p>
+                <div class="syntax-box">
+                    <code>num = int(input("숫자 입력 (0=종료): "))<br>
+<br>
+while num != 0:<br>
+    print("입력한 숫자:", num)<br>
+    num = int(input("숫자 입력 (0=종료): "))<br>
+<br>
+print("프로그램 종료")</code>
+                </div>
+            </div>
+        </div>
+
+        <div class="lesson-nav">
+            <a href="lesson10.html" class="nav-btn">← 이전: 10차시</a>
+            <a href="lesson12.html" class="nav-btn">다음: 12차시 반복 제어 →</a>
+        </div>
+    </div>
+    <script src="drive-api.js"></script>
+    <script src="auth.js"></script>
+    <script src="submission.js"></script>
+    <script src="python-app.js"></script>
+    <script src="lesson-common.js"></script>
+    <script>
+        // ?쒖텧 踰꾪듉 ?몃뱾??
+        function handleSubmit() {
+            handleLessonSubmit();
+        }
+    </script>
+</body>
+
+</html>

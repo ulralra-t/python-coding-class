@@ -1,0 +1,191 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6차시: 연산자 - Python 코딩 수업</title>
+    <link rel="stylesheet" href="python-styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+
+<body data-lesson-id="06">
+    <div class="container">
+        <div class="lesson-header">
+            <div class="lesson-meta">
+                <span class="lesson-number-badge">6차시</span>
+                <a href="python-index.html" style="color: white; text-decoration: none;">← 목록으로</a>
+            </div>
+            <h1>연산자 (Operators)</h1>
+            <p>Python의 다양한 연산자를 배우고 계산기를 만들어봅니다.</p>
+        </div>
+
+        <div class="lesson-objectives">
+            <h3>📚 학습 목표</h3>
+            <ul>
+                <li>산술 연산자의 종류와 사용법을 안다</li>
+                <li>나눗셈과 나머지 연산을 이해한다</li>
+                <li>비교 연산자로 값을 비교할 수 있다</li>
+            </ul>
+        </div>
+
+        <div class="content-grid">
+            <div class="content-section">
+                <h2>💡 핵심 개념</h2>
+
+                <h3>산술 연산자</h3>
+                <p>수학 계산을 수행하는 연산자입니다.</p>
+
+                <table style="width: 100%; border-collapse: collapse; margin: 1rem 0;">
+                    <tr style="background: var(--color-bg-elevated);">
+                        <th style="padding: 0.5rem; border: 1px solid var(--color-primary);">연산자</th>
+                        <th style="padding: 0.5rem; border: 1px solid var(--color-primary);">의미</th>
+                        <th style="padding: 0.5rem; border: 1px solid var(--color-primary);">예시</th>
+                        <th style="padding: 0.5rem; border: 1px solid var(--color-primary);">결과</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary); text-align: center;">
+                            <code>+</code></td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);">더하기</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);"><code>10 + 3</code></td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);">13</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary); text-align: center;">
+                            <code>-</code></td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);">빼기</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);"><code>10 - 3</code></td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);">7</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary); text-align: center;">
+                            <code>*</code></td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);">곱하기</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);"><code>10 * 3</code></td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);">30</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary); text-align: center;">
+                            <code>/</code></td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);">나누기</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);"><code>10 / 3</code></td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);">3.333...</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary); text-align: center;">
+                            <code>//</code></td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);">몫</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);"><code>10 // 3</code></td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);">3</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary); text-align: center;">
+                            <code>%</code></td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);">나머지</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);"><code>10 % 3</code></td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);">1</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary); text-align: center;">
+                            <code>**</code></td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);">거듭제곱</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);"><code>10 ** 2</code></td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);">100</td>
+                    </tr>
+                </table>
+
+                <h3>나머지 연산의 활용</h3>
+                <div class="concept-diagram">5 % 2 = 1 (5를 2로 나눈 나머지)
+                    8 % 2 = 0 (짝수 판별에 사용!)
+                    7 % 3 = 1</div>
+
+                <h3>비교 연산자</h3>
+                <p>두 값을 비교하여 True 또는 False를 반환합니다.</p>
+                <div class="syntax-box">
+                    <code>==  같다<br>
+!=  다르다<br>
+>   크다<br>
+<   작다<br>
+>=  크거나 같다<br>
+<=  작거나 같다</code>
+                </div>
+            </div>
+
+            <div class="editor-container">
+                <div class="editor-header">
+                    <span class="editor-title">💻 코드 에디터</span>
+                    <div class="editor-controls">
+                        <button class="btn btn-secondary" onclick="resetCode()">↺ 초기화</button>
+                        <button class="btn btn-primary" onclick="runPythonCode()">▶ 실행</button>
+                    </div>
+                </div>
+                <textarea id="code-editor" class="code-editor"># 간단한 계산기
+a = 10
+b = 3
+
+print("더하기:", a + b)
+print("빼기:", a - b)
+print("곱하기:", a * b)
+print("나누기:", a / b)
+print("몫:", a // b)
+print("나머지:", a % b)
+
+# 비교 연산
+print("a > b:", a > b)
+print("a == b:", a == b)
+</textarea>
+                <div class="output-container">
+                    <div class="output-header">📤 실행 결과</div>
+                    <pre id="output" class="output-content"></pre>
+                </div>
+                            <!-- Submit Section -->
+                <div class="submit-section">
+                    <button id="submit-btn" class="btn btn-submit" onclick="handleSubmit()">?뱾 ?쒖텧?섍린</button>
+                    <p style="color: var(--color-text-muted); font-size: 0.85rem; margin-top: 0.5rem; text-align: center;">肄붾뱶瑜??꾩꽦?????쒖텧?섎㈃ 援먯궗媛 ?뺤씤?????덉뒿?덈떎.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="exercises-section">
+            <h2>✏️ 실습 과제</h2>
+
+            <div class="exercise-item">
+                <h4>연습 1: 사칙연산 계산기</h4>
+                <p>두 숫자를 입력받아 +, -, *, / 결과를 모두 출력하세요.</p>
+            </div>
+
+            <div class="exercise-item">
+                <h4>연습 2: 짝수/홀수 판별 준비</h4>
+                <p>숫자를 입력받아 2로 나눈 나머지를 출력하세요. (나머지가 0이면 짝수!)</p>
+                <div class="syntax-box">
+                    <code>num = int(input("숫자: "))<br>
+print("2로 나눈 나머지:", num % 2)</code>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <h4>연습 3: 비교 연산 테스트</h4>
+                <p>두 숫자를 입력받아 크기를 비교한 결과(True/False)를 출력하세요.</p>
+            </div>
+        </div>
+
+        <div class="lesson-nav">
+            <a href="lesson05.html" class="nav-btn">← 이전: 5차시</a>
+            <a href="lesson07.html" class="nav-btn">다음: 7차시 조건문 if →</a>
+        </div>
+    </div>
+    <script src="drive-api.js"></script>
+    <script src="auth.js"></script>
+    <script src="submission.js"></script>
+    <script src="python-app.js"></script>
+    <script src="lesson-common.js"></script>
+    <script>
+        // ?쒖텧 踰꾪듉 ?몃뱾??
+        function handleSubmit() {
+            handleLessonSubmit();
+        }
+    </script>
+</body>
+
+</html>

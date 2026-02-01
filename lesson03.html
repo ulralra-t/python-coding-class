@@ -1,0 +1,153 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3차시: 변수 개념 - Python 코딩 수업</title>
+    <link rel="stylesheet" href="python-styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+
+<body data-lesson-id="03">
+    <div class="container">
+        <div class="lesson-header">
+            <div class="lesson-meta">
+                <span class="lesson-number-badge">3차시</span>
+                <a href="python-index.html" style="color: white; text-decoration: none;">← 목록으로</a>
+            </div>
+            <h1>변수 개념</h1>
+            <p>데이터를 저장하고 사용하는 변수에 대해 배웁니다.</p>
+        </div>
+
+        <div class="lesson-objectives">
+            <h3>📚 학습 목표</h3>
+            <ul>
+                <li>변수의 개념을 이해한다</li>
+                <li>변수를 선언하고 값을 저장할 수 있다</li>
+                <li>변수를 사용해 계산할 수 있다</li>
+            </ul>
+        </div>
+
+        <div class="content-grid">
+            <div class="content-section">
+                <h2>💡 핵심 개념</h2>
+
+                <h3>변수란?</h3>
+                <p><strong>변수(Variable)</strong>는 데이터를 저장하는 상자입니다. 상자에 이름을 붙이고, 그 안에 값을 넣어서 나중에 사용할 수 있습니다.</p>
+
+                <div class="concept-diagram">x = 10
+                    [ x ] → 10
+
+                    name = "홍길동"
+                    [ name ] → "홍길동"</div>
+
+                <h3>변수 선언과 할당</h3>
+                <p><code>=</code> 기호를 사용해서 변수에 값을 저장합니다. 이를 <strong>할당(assignment)</strong>이라고 합니다.</p>
+
+                <div class="syntax-box">
+                    <code>변수이름 = 값<br>
+<br>
+x = 10         # x에 10을 저장<br>
+name = "철수"  # name에 "철수"를 저장<br>
+age = 17       # age에 17을 저장</code>
+                </div>
+
+                <p><strong>변수 이름 규칙:</strong></p>
+                <ul>
+                    <li>영문자, 숫자, 밑줄(_)만 사용</li>
+                    <li>숫자로 시작할 수 없음</li>
+                    <li>대소문자 구분 (age와 Age는 다름)</li>
+                    <li>의미 있는 이름 사용 권장</li>
+                </ul>
+
+                <h3>변수 사용하기</h3>
+                <div class="syntax-box">
+                    <code>x = 10<br>
+y = 20<br>
+sum = x + y    # sum에 30이 저장됨<br>
+print(sum)     # 30 출력</code>
+                </div>
+            </div>
+
+            <div class="editor-container">
+                <div class="editor-header">
+                    <span class="editor-title">💻 코드 에디터</span>
+                    <div class="editor-controls">
+                        <button class="btn btn-secondary" onclick="resetCode()">↺ 초기화</button>
+                        <button class="btn btn-primary" onclick="runPythonCode()">▶ 실행</button>
+                    </div>
+                </div>
+                <textarea id="code-editor" class="code-editor"># 변수 선언과 사용
+name = "김철수"
+age = 17
+school = "서울고등학교"
+
+# 변수 출력
+print("이름:", name)
+print("나이:", age)
+print("학교:", school)
+</textarea>
+                <div class="output-container">
+                    <div class="output-header">📤 실행 결과</div>
+                    <pre id="output" class="output-content"></pre>
+                </div>
+                            <!-- Submit Section -->
+                <div class="submit-section">
+                    <button id="submit-btn" class="btn btn-submit" onclick="handleSubmit()">?뱾 ?쒖텧?섍린</button>
+                    <p style="color: var(--color-text-muted); font-size: 0.85rem; margin-top: 0.5rem; text-align: center;">肄붾뱶瑜??꾩꽦?????쒖텧?섎㈃ 援먯궗媛 ?뺤씤?????덉뒿?덈떎.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="exercises-section">
+            <h2>✏️ 실습 과제</h2>
+
+            <div class="exercise-item">
+                <h4>연습 1: 변수로 계산하기</h4>
+                <p>두 개의 숫자를 변수에 저장하고, 더하기와 곱하기 결과를 출력해보세요.</p>
+                <div class="syntax-box">
+                    <code>a = 5<br>
+b = 3<br>
+print("더하기:", a + b)<br>
+print("곱하기:", a * b)</code>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <h4>연습 2: 자기 정보 저장하기</h4>
+                <p>name, age, hobby 변수에 자신의 정보를 저장하고 출력해보세요.</p>
+            </div>
+
+            <div class="exercise-item">
+                <h4>연습 3: 변수 값 바꾸기</h4>
+                <p>변수에 값을 저장한 후, 다시 다른 값으로 변경해보세요.</p>
+                <div class="syntax-box">
+                    <code>x = 10<br>
+print(x)  # 10 출력<br>
+x = 20<br>
+print(x)  # 20 출력</code>
+                </div>
+            </div>
+        </div>
+
+        <div class="lesson-nav">
+            <a href="lesson02.html" class="nav-btn">← 이전: 2차시</a>
+            <a href="lesson04.html" class="nav-btn">다음: 4차시 자료형 →</a>
+        </div>
+    </div>
+    <script src="drive-api.js"></script>
+    <script src="auth.js"></script>
+    <script src="submission.js"></script>
+    <script src="python-app.js"></script>
+    <script src="lesson-common.js"></script>
+    <script>
+        // ?쒖텧 踰꾪듉 ?몃뱾??
+        function handleSubmit() {
+            handleLessonSubmit();
+        }
+    </script>
+</body>
+
+</html>

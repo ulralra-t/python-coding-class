@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1차시: 코딩과 Python 이해 - Python 코딩 수업</title>
+    <link rel="stylesheet" href="python-styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+
+<body data-lesson-id="01">
+    <div class="container">
+        <div class="lesson-header">
+            <div class="lesson-meta">
+                <span class="lesson-number-badge">1차시</span>
+                <a href="python-index.html" style="color: white; text-decoration: none;">← 목록으로</a>
+            </div>
+            <h1>코딩과 Python 이해</h1>
+            <p>Python 실행 결과를 직접 확인하고 첫 프로그램을 작성합니다.</p>
+        </div>
+
+        <div class="lesson-objectives">
+            <h3>📚 학습 목표</h3>
+            <ul>
+                <li>코딩과 프로그래밍의 차이를 설명할 수 있다</li>
+                <li>Python 실행 결과를 직접 확인한다</li>
+                <li>print() 함수로 문자를 출력할 수 있다</li>
+            </ul>
+        </div>
+
+        <div class="content-grid">
+            <div class="content-section">
+                <h2>💡 핵심 개념</h2>
+
+                <h3>코딩이란?</h3>
+                <p>코딩(Coding)은 컴퓨터가 이해할 수 있는 언어로 명령을 작성하는 것입니다. 우리가 사용하는 Python은 프로그래밍 언어 중 하나입니다.</p>
+
+                <div class="concept-diagram">코드 작성 → 실행 → 결과 출력</div>
+
+                <h3>print() 함수</h3>
+                <p><strong>print()</strong>는 화면에 문자나 숫자를 출력하는 Python의 기본 함수입니다.</p>
+
+                <div class="syntax-box">
+                    <code>print("출력할 내용")</code>
+                </div>
+
+                <p><strong>주의사항:</strong></p>
+                <ul>
+                    <li>문자열은 큰따옴표("") 또는 작은따옴표('')로 감싸야 합니다</li>
+                    <li>괄호 안에 출력할 내용을 넣습니다</li>
+                    <li>대소문자를 구분합니다 (Print가 아닌 print)</li>
+                </ul>
+
+                <h3>예제</h3>
+                <div class="syntax-box">
+                    <code>print("Hello, Python!")<br>
+print("안녕하세요")<br>
+print(2024)</code>
+                </div>
+            </div>
+
+            <div class="editor-container">
+                <div class="editor-header">
+                    <span class="editor-title">💻 코드 에디터</span>
+                    <div class="editor-controls">
+                        <button class="btn btn-secondary" onclick="resetCode()">↺ 초기화</button>
+                        <button class="btn btn-primary" onclick="runPythonCode()">▶ 실행</button>
+                    </div>
+                </div>
+                <textarea id="code-editor" class="code-editor"># 여러분의 첫 Python 프로그램!
+print("Hello, Python!")
+print("안녕하세요!")
+</textarea>
+                <div class="output-container">
+                    <div class="output-header">📤 실행 결과</div>
+                    <pre id="output" class="output-content"></pre>
+                </div>
+                <!-- Submit Section -->
+                <div class="submit-section">
+                    <button id="submit-btn" class="btn btn-submit" onclick="handleSubmit()">📤 제출하기</button>
+                    <p
+                        style="color: var(--color-text-muted); font-size: 0.85rem; margin-top: 0.5rem; text-align: center;">
+                        코드를 완성한 후 제출하면 교사가 확인할 수 있습니다.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="exercises-section">
+            <h2>✏️ 실습 과제</h2>
+
+            <div class="exercise-item">
+                <h4>연습 1: 자기소개 출력하기</h4>
+                <p>print()를 사용해서 자신의 이름, 학교, 학년을 각각 다른 줄에 출력해보세요.</p>
+                <div class="syntax-box">
+                    <code>print("홍길동")<br>
+print("○○고등학교")<br>
+print("1학년")</code>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <h4>연습 2: 여러 줄 출력하기</h4>
+                <p>print()를 여러 번 사용해서 좋아하는 것 3가지를 출력해보세요.</p>
+                <p><strong>예시:</strong> 좋아하는 음식, 좋아하는 색깔, 좋아하는 과목 등</p>
+            </div>
+
+            <div class="exercise-item">
+                <h4>연습 3: 숫자와 문자 출력하기</h4>
+                <p>문자와 숫자를 섞어서 출력해보세요.</p>
+                <div class="syntax-box">
+                    <code>print("내 나이는")<br>
+print(17)<br>
+print("살입니다")</code>
+                </div>
+            </div>
+        </div>
+
+        <div class="lesson-nav">
+            <a href="python-index.html" class="nav-btn">← 목록으로</a>
+            <a href="lesson02.html" class="nav-btn">다음: 2차시 출력 형식과 주석 →</a>
+        </div>
+    </div>
+
+    <script src="drive-api.js"></script>
+    <script src="auth.js"></script>
+    <script src="submission.js"></script>
+    <script src="python-app.js"></script>
+    <script src="lesson-common.js"></script>
+    <script>
+        // 제출 버튼 핸들러
+        function handleSubmit() {
+            handleLessonSubmit();
+        }
+    </script>
+</body>
+
+</html>

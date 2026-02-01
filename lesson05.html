@@ -1,0 +1,150 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5차시: 입력(input) - Python 코딩 수업</title>
+    <link rel="stylesheet" href="python-styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+
+<body data-lesson-id="05">
+    <div class="container">
+        <div class="lesson-header">
+            <div class="lesson-meta">
+                <span class="lesson-number-badge">5차시</span>
+                <a href="python-index.html" style="color: white; text-decoration: none;">← 목록으로</a>
+            </div>
+            <h1>입력 (input)</h1>
+            <p>사용자로부터 데이터를 입력받는 방법을 배웁니다.</p>
+        </div>
+
+        <div class="lesson-objectives">
+            <h3>📚 학습 목표</h3>
+            <ul>
+                <li>input() 함수로 사용자 입력을 받을 수 있다</li>
+                <li>입력받은 데이터의 자료형을 이해한다</li>
+                <li>형 변환을 사용해 문자열을 숫자로 바꿀 수 있다</li>
+            </ul>
+        </div>
+
+        <div class="content-grid">
+            <div class="content-section">
+                <h2>💡 핵심 개념</h2>
+
+                <h3>input() 함수</h3>
+                <p><strong>input()</strong>은 사용자가 키보드로 입력한 값을 받아오는 함수입니다.</p>
+
+                <div class="concept-diagram">input() 실행 → 사용자 입력 대기 → 입력값 반환
+                    <strong>주의:</strong> input()은 항상 문자열(str)로 반환!
+                </div>
+
+                <div class="syntax-box">
+                    <code>name = input("이름을 입력하세요: ")<br>
+print("안녕하세요,", name)</code>
+                </div>
+
+                <h3>형 변환 (Type Conversion)</h3>
+                <p>input()은 항상 문자열을 반환하므로, 숫자로 계산하려면 형 변환이 필요합니다.</p>
+
+                <div class="syntax-box">
+                    <code>int(값)    # 정수로 변환<br>
+float(값)  # 실수로 변환<br>
+str(값)    # 문자열로 변환</code>
+                </div>
+
+                <h3>예제: 나이 입력받기</h3>
+                <div class="syntax-box">
+                    <code>age = input("나이를 입력하세요: ")  # 문자열<br>
+age = int(age)                       # 정수로 변환<br>
+print("내년 나이:", age + 1)</code>
+                </div>
+
+                <h3>한 줄로 입력받고 변환하기</h3>
+                <div class="syntax-box">
+                    <code># 입력과 동시에 변환<br>
+age = int(input("나이: "))<br>
+height = float(input("키(cm): "))</code>
+                </div>
+
+                <p><strong>⚠️ 주의:</strong> 숫자가 아닌 값을 int()로 변환하면 오류가 발생합니다!</p>
+            </div>
+
+            <div class="editor-container">
+                <div class="editor-header">
+                    <span class="editor-title">💻 코드 에디터</span>
+                    <div class="editor-controls">
+                        <button class="btn btn-secondary" onclick="resetCode()">↺ 초기화</button>
+                        <button class="btn btn-primary" onclick="runPythonCode()">▶ 실행</button>
+                    </div>
+                </div>
+                <textarea id="code-editor" class="code-editor"># 사용자 입력 받기 (팝업창이 나타납니다)
+name = input("이름을 입력하세요: ")
+age = int(input("나이를 입력하세요: "))
+
+print("이름:", name)
+print("나이:", age)
+print("내년 나이:", age + 1)
+</textarea>
+                <div class="output-container">
+                    <div class="output-header">📤 실행 결과</div>
+                    <pre id="output" class="output-content"></pre>
+                </div>
+                            <!-- Submit Section -->
+                <div class="submit-section">
+                    <button id="submit-btn" class="btn btn-submit" onclick="handleSubmit()">?뱾 ?쒖텧?섍린</button>
+                    <p style="color: var(--color-text-muted); font-size: 0.85rem; margin-top: 0.5rem; text-align: center;">肄붾뱶瑜??꾩꽦?????쒖텧?섎㈃ 援먯궗媛 ?뺤씤?????덉뒿?덈떎.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="exercises-section">
+            <h2>✏️ 실습 과제</h2>
+
+            <div class="exercise-item">
+                <h4>연습 1: 두 수의 합 계산</h4>
+                <p>두 개의 숫자를 입력받아 합을 출력하세요.</p>
+                <div class="syntax-box">
+                    <code>a = int(input("첫 번째 숫자: "))<br>
+b = int(input("두 번째 숫자: "))<br>
+print("합계:", a + b)</code>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <h4>연습 2: 이름과 학년 입력받기</h4>
+                <p>이름과 학년을 입력받아 "○○학생은 △학년입니다" 형식으로 출력하세요.</p>
+            </div>
+
+            <div class="exercise-item">
+                <h4>연습 3: 실수 입력받기</h4>
+                <p>키를 실수(float)로 입력받아 미터 단위로 변환해보세요. (cm ÷ 100)</p>
+                <div class="syntax-box">
+                    <code>height_cm = float(input("키(cm): "))<br>
+height_m = height_cm / 100<br>
+print("키(m):", height_m)</code>
+                </div>
+            </div>
+        </div>
+
+        <div class="lesson-nav">
+            <a href="lesson04.html" class="nav-btn">← 이전: 4차시</a>
+            <a href="lesson06.html" class="nav-btn">다음: 6차시 연산자 →</a>
+        </div>
+    </div>
+    <script src="drive-api.js"></script>
+    <script src="auth.js"></script>
+    <script src="submission.js"></script>
+    <script src="python-app.js"></script>
+    <script src="lesson-common.js"></script>
+    <script>
+        // ?쒖텧 踰꾪듉 ?몃뱾??
+        function handleSubmit() {
+            handleLessonSubmit();
+        }
+    </script>
+</body>
+
+</html>

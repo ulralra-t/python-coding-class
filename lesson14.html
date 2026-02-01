@@ -1,0 +1,188 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>14차시: 리스트 + 반복문 - Python 코딩 수업</title>
+    <link rel="stylesheet" href="python-styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+
+<body data-lesson-id="14">
+    <div class="container">
+        <div class="lesson-header">
+            <div class="lesson-meta">
+                <span class="lesson-number-badge">14차시</span>
+                <a href="python-index.html" style="color: white; text-decoration: none;">← 목록으로</a>
+            </div>
+            <h1>리스트 + 반복문</h1>
+            <p>리스트와 반복문을 함께 사용해 데이터를 처리합니다.</p>
+        </div>
+
+        <div class="lesson-objectives">
+            <h3>📚 학습 목표</h3>
+            <ul>
+                <li>for 문으로 리스트를 순회할 수 있다</li>
+                <li>리스트의 평균, 최댓값, 최솟값을 구할 수 있다</li>
+                <li>리스트를 활용한 실용적인 프로그램을 작성할 수 있다</li>
+            </ul>
+        </div>
+
+        <div class="content-grid">
+            <div class="content-section">
+                <h2>💡 핵심 개념</h2>
+
+                <h3>리스트 순회 (Iteration)</h3>
+                <p>for 문으로 리스트의 모든 요소를 하나씩 처리할 수 있습니다.</p>
+
+                <div class="concept-diagram">for 요소 in 리스트:
+                    요소 처리
+
+                    scores = [80, 90, 70]
+                    for s in scores:
+                    print(s) # 80, 90, 70 출력</div>
+
+                <h3>방법 1: 값으로 순회</h3>
+                <div class="syntax-box">
+                    <code>fruits = ["사과", "바나나", "포도"]<br>
+<br>
+for fruit in fruits:<br>
+    print(fruit)</code>
+                </div>
+
+                <h3>방법 2: 인덱스로 순회</h3>
+                <div class="syntax-box">
+                    <code>fruits = ["사과", "바나나", "포도"]<br>
+<br>
+for i in range(len(fruits)):<br>
+    print(i, fruits[i])</code>
+                </div>
+
+                <h3>평균 계산</h3>
+                <div class="syntax-box">
+                    <code>scores = [85, 90, 78, 92]<br>
+total = 0<br>
+<br>
+for score in scores:<br>
+    total = total + score<br>
+<br>
+average = total / len(scores)<br>
+print("평균:", average)</code>
+                </div>
+
+                <h3>최댓값 찾기</h3>
+                <div class="syntax-box">
+                    <code>numbers = [45, 23, 67, 89, 12]<br>
+max_num = numbers[0]<br>
+<br>
+for num in numbers:<br>
+    if num > max_num:<br>
+        max_num = num<br>
+<br>
+print("최댓값:", max_num)</code>
+                </div>
+
+                <h3>내장 함수 활용</h3>
+                <div class="syntax-box">
+                    <code>numbers = [45, 23, 67, 89, 12]<br>
+<br>
+print("합계:", sum(numbers))<br>
+print("최댓값:", max(numbers))<br>
+print("최솟값:", min(numbers))</code>
+                </div>
+            </div>
+
+            <div class="editor-container">
+                <div class="editor-header">
+                    <span class="editor-title">💻 코드 에디터</span>
+                    <div class="editor-controls">
+                        <button class="btn btn-secondary" onclick="resetCode()">↺ 초기화</button>
+                        <button class="btn btn-primary" onclick="runPythonCode()">▶ 실행</button>
+                    </div>
+                </div>
+                <textarea id="code-editor" class="code-editor"># 학생 성적 처리 프로그램
+scores = [85, 92, 78, 90, 88]
+
+print("=== 학생 성적 ===")
+for i in range(len(scores)):
+    print(f"학생 {i+1}: {scores[i]}점")
+
+# 평균 계산
+total = sum(scores)
+average = total / len(scores)
+
+print(f"\n총점: {total}점")
+print(f"평균: {average}점")
+print(f"최고점: {max(scores)}점")
+print(f"최저점: {min(scores)}점")
+</textarea>
+                <div class="output-container">
+                    <div class="output-header">📤 실행 결과</div>
+                    <pre id="output" class="output-content"></pre>
+                </div>
+                            <!-- Submit Section -->
+                <div class="submit-section">
+                    <button id="submit-btn" class="btn btn-submit" onclick="handleSubmit()">?뱾 ?쒖텧?섍린</button>
+                    <p style="color: var(--color-text-muted); font-size: 0.85rem; margin-top: 0.5rem; text-align: center;">肄붾뱶瑜??꾩꽦?????쒖텧?섎㈃ 援먯궗媛 ?뺤씤?????덉뒿?덈떎.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="exercises-section">
+            <h2>✏️ 실습 과제</h2>
+
+            <div class="exercise-item">
+                <h4>연습 1: 모든 점수 출력</h4>
+                <p>점수 리스트의 모든 점수를 for 문으로 출력하세요.</p>
+                <div class="syntax-box">
+                    <code>scores = [75, 88, 92, 65, 80]<br>
+<br>
+for score in scores:<br>
+    print("점수:", score)</code>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <h4>연습 2: 60점 이상만 출력</h4>
+                <p>점수 리스트에서 60점 이상인 점수만 출력하세요.</p>
+                <div class="syntax-box">
+                    <code>scores = [75, 45, 88, 55, 92]<br>
+<br>
+for score in scores:<br>
+    if score >= 60:<br>
+        print(score, "점 - 합격")</code>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <h4>연습 3: 평균보다 높은 점수</h4>
+                <p>점수 리스트의 평균을 구한 후, 평균보다 높은 점수를 출력하세요.</p>
+            </div>
+
+            <div class="exercise-item">
+                <h4>도전 과제: 등급 부여</h4>
+                <p>각 점수에 대해 등급(A/B/C/D/F)을 매겨서 함께 출력하세요.</p>
+            </div>
+        </div>
+
+        <div class="lesson-nav">
+            <a href="lesson13.html" class="nav-btn">← 이전: 13차시</a>
+            <a href="lesson15.html" class="nav-btn">다음: 15차시 함수 →</a>
+        </div>
+    </div>
+    <script src="drive-api.js"></script>
+    <script src="auth.js"></script>
+    <script src="submission.js"></script>
+    <script src="python-app.js"></script>
+    <script src="lesson-common.js"></script>
+    <script>
+        // ?쒖텧 踰꾪듉 ?몃뱾??
+        function handleSubmit() {
+            handleLessonSubmit();
+        }
+    </script>
+</body>
+
+</html>

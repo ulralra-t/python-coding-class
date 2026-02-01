@@ -1,0 +1,167 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10차시: 반복문 for - Python 코딩 수업</title>
+    <link rel="stylesheet" href="python-styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+
+<body data-lesson-id="10">
+    <div class="container">
+        <div class="lesson-header">
+            <div class="lesson-meta">
+                <span class="lesson-number-badge">10차시</span>
+                <a href="python-index.html" style="color: white; text-decoration: none;">← 목록으로</a>
+            </div>
+            <h1>반복문 for</h1>
+            <p>같은 코드를 여러 번 반복 실행하는 방법을 배웁니다.</p>
+        </div>
+
+        <div class="lesson-objectives">
+            <h3>📚 학습 목표</h3>
+            <ul>
+                <li>for 문의 구조를 이해한다</li>
+                <li>range() 함수를 사용할 수 있다</li>
+                <li>구구단을 출력할 수 있다</li>
+            </ul>
+        </div>
+
+        <div class="content-grid">
+            <div class="content-section">
+                <h2>💡 핵심 개념</h2>
+
+                <h3>for 문이란?</h3>
+                <p><strong>for</strong>는 정해진 횟수만큼 코드를 반복 실행합니다.</p>
+
+                <div class="concept-diagram">for i in range(5):
+                    반복 실행
+                    → 0, 1, 2, 3, 4 (5번 반복)</div>
+
+                <h3>for 문 기본 구조</h3>
+                <div class="syntax-box">
+                    <code>for 변수 in range(횟수):<br>
+    반복할 코드</code>
+                </div>
+
+                <h3>range() 함수</h3>
+                <p>range()는 숫자 범위를 생성합니다.</p>
+                <div class="syntax-box">
+                    <code>range(5)        # 0, 1, 2, 3, 4<br>
+range(1, 6)     # 1, 2, 3, 4, 5<br>
+range(1, 10, 2) # 1, 3, 5, 7, 9 (간격 2)</code>
+                </div>
+
+                <h3>예제 1: 1~10 출력</h3>
+                <div class="syntax-box">
+                    <code>for i in range(1, 11):<br>
+    print(i)</code>
+                </div>
+
+                <h3>예제 2: 구구단 2단</h3>
+                <div class="syntax-box">
+                    <code>for i in range(1, 10):<br>
+    print("2 x", i, "=", 2 * i)</code>
+                </div>
+
+                <h3>예제 3: 합계 계산</h3>
+                <div class="syntax-box">
+                    <code>total = 0<br>
+for i in range(1, 6):<br>
+    total = total + i<br>
+    print("i:", i, "합계:", total)<br>
+<br>
+print("최종 합계:", total)  # 15</code>
+                </div>
+            </div>
+
+            <div class="editor-container">
+                <div class="editor-header">
+                    <span class="editor-title">💻 코드 에디터</span>
+                    <div class="editor-controls">
+                        <button class="btn btn-secondary" onclick="resetCode()">↺ 초기화</button>
+                        <button class="btn btn-primary" onclick="runPythonCode()">▶ 실행</button>
+                    </div>
+                </div>
+                <textarea id="code-editor" class="code-editor"># 반복문 for 연습
+print("=== 1부터 10까지 출력 ===")
+for i in range(1, 11):
+    print(i, end=" ")
+
+print("\n\n=== 구구단 3단 ===")
+for i in range(1, 10):
+    result = 3 * i
+    print(f"3 x {i} = {result}")
+</textarea>
+                <div class="output-container">
+                    <div class="output-header">📤 실행 결과</div>
+                    <pre id="output" class="output-content"></pre>
+                </div>
+                            <!-- Submit Section -->
+                <div class="submit-section">
+                    <button id="submit-btn" class="btn btn-submit" onclick="handleSubmit()">?뱾 ?쒖텧?섍린</button>
+                    <p style="color: var(--color-text-muted); font-size: 0.85rem; margin-top: 0.5rem; text-align: center;">肄붾뱶瑜??꾩꽦?????쒖텧?섎㈃ 援먯궗媛 ?뺤씤?????덉뒿?덈떎.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="exercises-section">
+            <h2>✏️ 실습 과제</h2>
+
+            <div class="exercise-item">
+                <h4>연습 1: 5번 인사하기</h4>
+                <p>"안녕하세요"를 5번 출력하세요.</p>
+                <div class="syntax-box">
+                    <code>for i in range(5):<br>
+    print("안녕하세요")</code>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <h4>연습 2: 짝수만 출력</h4>
+                <p>1~20 중 짝수만 출력하세요. (range의 간격 사용)</p>
+                <div class="syntax-box">
+                    <code>for i in range(2, 21, 2):<br>
+    print(i)</code>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <h4>연습 3: 구구단 만들기</h4>
+                <p>사용자가 입력한 단의 구구단을 출력하세요.</p>
+                <div class="syntax-box">
+                    <code>dan = int(input("단을 입력하세요: "))<br>
+<br>
+for i in range(1, 10):<br>
+    print(dan, "x", i, "=", dan * i)</code>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <h4>도전 과제: 별 찍기</h4>
+                <p>별(*)을 5줄 출력하되, 각 줄마다 1개, 2개, 3개, 4개, 5개씩 출력하세요.</p>
+            </div>
+        </div>
+
+        <div class="lesson-nav">
+            <a href="lesson09.html" class="nav-btn">← 이전: 9차시</a>
+            <a href="lesson11.html" class="nav-btn">다음: 11차시 반복문 while →</a>
+        </div>
+    </div>
+    <script src="drive-api.js"></script>
+    <script src="auth.js"></script>
+    <script src="submission.js"></script>
+    <script src="python-app.js"></script>
+    <script src="lesson-common.js"></script>
+    <script>
+        // ?쒖텧 踰꾪듉 ?몃뱾??
+        function handleSubmit() {
+            handleLessonSubmit();
+        }
+    </script>
+</body>
+
+</html>

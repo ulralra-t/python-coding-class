@@ -1,0 +1,178 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8차시: 조건문 if ~ else - Python 코딩 수업</title>
+    <link rel="stylesheet" href="python-styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+
+<body data-lesson-id="08">
+    <div class="container">
+        <div class="lesson-header">
+            <div class="lesson-meta">
+                <span class="lesson-number-badge">8차시</span>
+                <a href="python-index.html" style="color: white; text-decoration: none;">← 목록으로</a>
+            </div>
+            <h1>조건문 if ~ else</h1>
+            <p>조건이 참일 때와 거짓일 때 다른 코드를 실행하는 방법을 배웁니다.</p>
+        </div>
+
+        <div class="lesson-objectives">
+            <h3>📚 학습 목표</h3>
+            <ul>
+                <li>if ~ else 문의 구조를 이해한다</li>
+                <li>두 가지 경로로 분기하는 프로그램을 작성할 수 있다</li>
+                <li>실생활 문제를 조건문으로 해결할 수 있다</li>
+            </ul>
+        </div>
+
+        <div class="content-grid">
+            <div class="content-section">
+                <h2>💡 핵심 개념</h2>
+
+                <h3>if ~ else 문이란?</h3>
+                <p>조건이 참일 때와 거짓일 때 각각 다른 코드를 실행합니다.</p>
+
+                <div class="concept-diagram">조건?
+                    ├─ 참 (True) → 실행 A
+                    └─ 거짓 (False) → 실행 B</div>
+
+                <h3>if ~ else 기본 구조</h3>
+                <div class="syntax-box">
+                    <code>if 조건:<br>
+    조건이 참일 때 실행<br>
+else:<br>
+    조건이 거짓일 때 실행</code>
+                </div>
+
+                <h3>예제 1: 성인/미성년자 판별</h3>
+                <div class="syntax-box">
+                    <code>age = 17<br>
+<br>
+if age >= 18:<br>
+    print("성인입니다")<br>
+else:<br>
+    print("미성년자입니다")</code>
+                </div>
+
+                <h3>예제 2: 짝수/홀수 판별</h3>
+                <div class="syntax-box">
+                    <code>num = 7<br>
+<br>
+if num % 2 == 0:<br>
+    print(num, "은(는) 짝수")<br>
+else:<br>
+    print(num, "은(는) 홀수")</code>
+                </div>
+
+                <h3>예제 3: 합격/불합격</h3>
+                <div class="syntax-box">
+                    <code>score = 55<br>
+<br>
+if score >= 60:<br>
+    print("합격")<br>
+else:<br>
+    print("불합격")<br>
+    print("다음에 다시 도전하세요!")</code>
+                </div>
+            </div>
+
+            <div class="editor-container">
+                <div class="editor-header">
+                    <span class="editor-title">💻 코드 에디터</span>
+                    <div class="editor-controls">
+                        <button class="btn btn-secondary" onclick="resetCode()">↺ 초기화</button>
+                        <button class="btn btn-primary" onclick="runPythonCode()">▶ 실행</button>
+                    </div>
+                </div>
+                <textarea id="code-editor" class="code-editor"># if ~ else 문
+age = int(input("나이를 입력하세요: "))
+
+if age >= 18:
+    print("성인입니다")
+    print("영화 관람이 가능합니다")
+else:
+    print("미성년자입니다")
+    print("학부모 동의가 필요합니다")
+
+print("프로그램 종료")
+</textarea>
+                <div class="output-container">
+                    <div class="output-header">📤 실행 결과</div>
+                    <pre id="output" class="output-content"></pre>
+                </div>
+                            <!-- Submit Section -->
+                <div class="submit-section">
+                    <button id="submit-btn" class="btn btn-submit" onclick="handleSubmit()">?뱾 ?쒖텧?섍린</button>
+                    <p style="color: var(--color-text-muted); font-size: 0.85rem; margin-top: 0.5rem; text-align: center;">肄붾뱶瑜??꾩꽦?????쒖텧?섎㈃ 援먯궗媛 ?뺤씤?????덉뒿?덈떎.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="exercises-section">
+            <h2>✏️ 실습 과제</h2>
+
+            <div class="exercise-item">
+                <h4>연습 1: 합격/불합격 판별</h4>
+                <p>점수를 입력받아 60점 이상이면 "합격", 아니면 "불합격"을 출력하세요.</p>
+            </div>
+
+            <div class="exercise-item">
+                <h4>연습 2: 짝수/홀수 판별기</h4>
+                <p>숫자를 입력받아 짝수이면 "짝수", 홀수이면 "홀수"를 출력하세요.</p>
+                <div class="syntax-box">
+                    <code>num = int(input("숫자: "))<br>
+<br>
+if num % 2 == 0:<br>
+    print("짝수")<br>
+else:<br>
+    print("홀수")</code>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <h4>연습 3: 요금 계산기</h4>
+                <p>나이를 입력받아 요금을 출력하세요.</p>
+                <ul>
+                    <li>13세 미만: 어린이 요금 5000원</li>
+                    <li>13세 이상: 성인 요금 10000원</li>
+                </ul>
+                <div class="syntax-box">
+                    <code>age = int(input("나이: "))<br>
+<br>
+if age < 13:<br>
+    print("어린이 요금: 5000원")<br>
+else:<br>
+    print("성인 요금: 10000원")</code>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <h4>도전 과제: 온도 판별</h4>
+                <p>온도를 입력받아 0도 이상이면 "영상", 아니면 "영하"를 출력하세요.</p>
+            </div>
+        </div>
+
+        <div class="lesson-nav">
+            <a href="lesson07.html" class="nav-btn">← 이전: 7차시</a>
+            <a href="lesson09.html" class="nav-btn">다음: 9차시 if ~ elif ~ else →</a>
+        </div>
+    </div>
+    <script src="drive-api.js"></script>
+    <script src="auth.js"></script>
+    <script src="submission.js"></script>
+    <script src="python-app.js"></script>
+    <script src="lesson-common.js"></script>
+    <script>
+        // ?쒖텧 踰꾪듉 ?몃뱾??
+        function handleSubmit() {
+            handleLessonSubmit();
+        }
+    </script>
+</body>
+
+</html>

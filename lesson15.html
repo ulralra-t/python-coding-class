@@ -1,0 +1,203 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>15차시: 함수(function) - Python 코딩 수업</title>
+    <link rel="stylesheet" href="python-styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+
+<body data-lesson-id="15">
+    <div class="container">
+        <div class="lesson-header">
+            <div class="lesson-meta">
+                <span class="lesson-number-badge">15차시</span>
+                <a href="python-index.html" style="color: white; text-decoration: none;">← 목록으로</a>
+            </div>
+            <h1>함수 (Function)</h1>
+            <p>반복되는 코드를 묶어서 재사용하는 함수를 배웁니다.</p>
+        </div>
+
+        <div class="lesson-objectives">
+            <h3>📚 학습 목표</h3>
+            <ul>
+                <li>함수의 개념과 필요성을 이해한다</li>
+                <li>def로 함수를 정의하고 호출할 수 있다</li>
+                <li>매개변수와 반환값을 사용할 수 있다</li>
+            </ul>
+        </div>
+
+        <div class="content-grid">
+            <div class="content-section">
+                <h2>💡 핵심 개념</h2>
+
+                <h3>함수란?</h3>
+                <p><strong>함수(Function)</strong>는 특정 작업을 수행하는 코드 묶음입니다. 한 번 정의하면 여러 번 사용할 수 있습니다.</p>
+
+                <div class="concept-diagram">입력(매개변수) → [함수] → 출력(반환값)
+
+                    예: 2, 3 → [더하기 함수] → 5</div>
+
+                <h3>함수 정의하기</h3>
+                <div class="syntax-box">
+                    <code>def 함수이름():<br>
+    실행할 코드<br>
+<br>
+# 간단한 함수<br>
+def greet():<br>
+    print("안녕하세요!")<br>
+<br>
+# 함수 호출<br>
+greet()  # 안녕하세요! 출력</code>
+                </div>
+
+                <h3>매개변수 (Parameter)</h3>
+                <p>함수에 값을 전달할 수 있습니다.</p>
+                <div class="syntax-box">
+                    <code>def greet(name):<br>
+    print("안녕하세요,", name, "님!")<br>
+<br>
+greet("철수")  # 안녕하세요, 철수 님!<br>
+greet("영희")  # 안녕하세요, 영희 님!</code>
+                </div>
+
+                <h3>반환값 (Return)</h3>
+                <p>함수가 계산한 결과를 돌려줍니다.</p>
+                <div class="syntax-box">
+                    <code>def add(a, b):<br>
+    result = a + b<br>
+    return result<br>
+<br>
+sum = add(3, 5)<br>
+print(sum)  # 8</code>
+                </div>
+
+                <h3>왜 함수를 사용할까?</h3>
+                <ul>
+                    <li><strong>재사용성:</strong> 같은 코드를 여러 번 쓰지 않아도 됨</li>
+                    <li><strong>가독성:</strong> 코드를 이해하기 쉬워짐</li>
+                    <li><strong>유지보수:</strong> 수정이 필요하면 함수만 고치면 됨</li>
+                </ul>
+            </div>
+
+            <div class="editor-container">
+                <div class="editor-header">
+                    <span class="editor-title">💻 코드 에디터</span>
+                    <div class="editor-controls">
+                        <button class="btn btn-secondary" onclick="resetCode()">↺ 초기화</button>
+                        <button class="btn btn-primary" onclick="runPythonCode()">▶ 실행</button>
+                    </div>
+                </div>
+                <textarea id="code-editor" class="code-editor"># 함수 정의와 사용
+def calculate_average(scores):
+    """점수 리스트의 평균을 계산하는 함수"""
+    total = sum(scores)
+    avg = total / len(scores)
+    return avg
+
+def grade(score):
+    """점수에 따른 등급을 반환하는 함수"""
+    if score >= 90:
+        return "A"
+    elif score >= 80:
+        return "B"
+    elif score >= 70:
+        return "C"
+    elif score >= 60:
+        return "D"
+    else:
+        return "F"
+
+# 함수 사용
+student_scores = [85, 92, 78, 90]
+avg = calculate_average(student_scores)
+
+print("점수:", student_scores)
+print("평균:", avg)
+print("등급:", grade(avg))
+</textarea>
+                <div class="output-container">
+                    <div class="output-header">📤 실행 결과</div>
+                    <pre id="output" class="output-content"></pre>
+                </div>
+                            <!-- Submit Section -->
+                <div class="submit-section">
+                    <button id="submit-btn" class="btn btn-submit" onclick="handleSubmit()">?뱾 ?쒖텧?섍린</button>
+                    <p style="color: var(--color-text-muted); font-size: 0.85rem; margin-top: 0.5rem; text-align: center;">肄붾뱶瑜??꾩꽦?????쒖텧?섎㈃ 援먯궗媛 ?뺤씤?????덉뒿?덈떎.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="exercises-section">
+            <h2>✏️ 실습 과제</h2>
+
+            <div class="exercise-item">
+                <h4>연습 1: 인사 함수</h4>
+                <p>이름을 받아서 인사하는 함수를 만드세요.</p>
+                <div class="syntax-box">
+                    <code>def hello(name):<br>
+    print(f"{name}님, 환영합니다!")<br>
+<br>
+hello("철수")<br>
+hello("영희")</code>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <h4>연습 2: 사칙연산 함수</h4>
+                <p>두 수를 받아서 더하기, 빼기, 곱하기, 나누기 함수를 각각 만드세요.</p>
+                <div class="syntax-box">
+                    <code>def add(a, b):<br>
+    return a + b<br>
+<br>
+def subtract(a, b):<br>
+    return a - b<br>
+<br>
+print(add(10, 5))       # 15<br>
+print(subtract(10, 5))  # 5</code>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <h4>연습 3: 짝수 판별 함수</h4>
+                <p>숫자를 받아서 짝수이면 True, 홀수이면 False를 반환하는 함수를 만드세요.</p>
+                <div class="syntax-box">
+                    <code>def is_even(num):<br>
+    if num % 2 == 0:<br>
+        return True<br>
+    else:<br>
+        return False<br>
+<br>
+print(is_even(4))  # True<br>
+print(is_even(7))  # False</code>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <h4>도전 과제: 계산기 함수</h4>
+                <p>두 수와 연산자(+, -, *, /)를 받아서 계산 결과를 반환하는 calculator 함수를 만드세요.</p>
+            </div>
+        </div>
+
+        <div class="lesson-nav">
+            <a href="lesson14.html" class="nav-btn">← 이전: 14차시</a>
+            <a href="lesson16.html" class="nav-btn">다음: 16차시 종합 실습 →</a>
+        </div>
+    </div>
+    <script src="drive-api.js"></script>
+    <script src="auth.js"></script>
+    <script src="submission.js"></script>
+    <script src="python-app.js"></script>
+    <script src="lesson-common.js"></script>
+    <script>
+        // ?쒖텧 踰꾪듉 ?몃뱾??
+        function handleSubmit() {
+            handleLessonSubmit();
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,186 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12차시: 반복 제어 - Python 코딩 수업</title>
+    <link rel="stylesheet" href="python-styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+
+<body data-lesson-id="12">
+    <div class="container">
+        <div class="lesson-header">
+            <div class="lesson-meta">
+                <span class="lesson-number-badge">12차시</span>
+                <a href="python-index.html" style="color: white; text-decoration: none;">← 목록으로</a>
+            </div>
+            <h1>반복 제어 (break & continue)</h1>
+            <p>반복문의 흐름을 제어하는 방법을 배웁니다.</p>
+        </div>
+
+        <div class="lesson-objectives">
+            <h3>📚 학습 목표</h3>
+            <ul>
+                <li>break를 사용해 반복을 중단할 수 있다</li>
+                <li>continue를 사용해 특정 반복을 건너뛸 수 있다</li>
+                <li>두 명령어의 차이를 설명할 수 있다</li>
+            </ul>
+        </div>
+
+        <div class="content-grid">
+            <div class="content-section">
+                <h2>💡 핵심 개념</h2>
+
+                <h3>break - 반복 종료</h3>
+                <p><strong>break</strong>는 반복문을 즉시 종료하고 빠져나갑니다.</p>
+
+                <div class="concept-diagram">for/while 반복 중
+                    → break 만남
+                    → 반복문 즉시 종료
+                    → 반복문 다음 코드 실행</div>
+
+                <div class="syntax-box">
+                    <code>for i in range(1, 11):<br>
+    if i == 5:<br>
+        break  # 5에서 중단<br>
+    print(i)<br>
+# 출력: 1 2 3 4</code>
+                </div>
+
+                <h3>continue - 다음 반복으로</h3>
+                <p><strong>continue</strong>는 현재 반복을 건너뛰고 다음 반복으로 넘어갑니다.</p>
+
+                <div class="concept-diagram">for/while 반복 중
+                    → continue 만남
+                    → 아래 코드 건너뛰기
+                    → 다음 반복 시작</div>
+
+                <div class="syntax-box">
+                    <code>for i in range(1, 6):<br>
+    if i == 3:<br>
+        continue  # 3만 건너뜀<br>
+    print(i)<br>
+# 출력: 1 2 4 5</code>
+                </div>
+
+                <h3>break vs continue</h3>
+                <table style="width: 100%; border-collapse: collapse; margin: 1rem 0;">
+                    <tr style="background: var(--color-bg-elevated);">
+                        <th style="padding: 0.5rem; border: 1px solid var(--color-primary);">break</th>
+                        <th style="padding: 0.5rem; border: 1px solid var(--color-primary);">continue</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);">반복문 완전 종료</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);">현재 반복만 건너뜀</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);">특정 조건에서 중단</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--color-primary);">특정 값만 제외</td>
+                    </tr>
+                </table>
+
+                <h3>실용 예제: 숫자 찾기</h3>
+                <div class="syntax-box">
+                    <code># 1~100 중 7의 배수 첫 번째 찾기<br>
+for i in range(1, 101):<br>
+    if i % 7 == 0:<br>
+        print("찾았다:", i)<br>
+        break</code>
+                </div>
+            </div>
+
+            <div class="editor-container">
+                <div class="editor-header">
+                    <span class="editor-title">💻 코드 에디터</span>
+                    <div class="editor-controls">
+                        <button class="btn btn-secondary" onclick="resetCode()">↺ 초기화</button>
+                        <button class="btn btn-primary" onclick="runPythonCode()">▶ 실행</button>
+                    </div>
+                </div>
+                <textarea id="code-editor" class="code-editor"># break 예제
+print("=== break 예제 ===")
+for i in range(1, 11):
+    if i == 6:
+        print("6에서 중단!")
+        break
+    print(i)
+
+print("\n=== continue 예제 ===")
+# 홀수만 출력 (짝수는 건너뜀)
+for i in range(1, 11):
+    if i % 2 == 0:
+        continue  # 짝수면 건너뜀
+    print(i, end=" ")
+</textarea>
+                <div class="output-container">
+                    <div class="output-header">📤 실행 결과</div>
+                    <pre id="output" class="output-content"></pre>
+                </div>
+                            <!-- Submit Section -->
+                <div class="submit-section">
+                    <button id="submit-btn" class="btn btn-submit" onclick="handleSubmit()">?뱾 ?쒖텧?섍린</button>
+                    <p style="color: var(--color-text-muted); font-size: 0.85rem; margin-top: 0.5rem; text-align: center;">肄붾뱶瑜??꾩꽦?????쒖텧?섎㈃ 援먯궗媛 ?뺤씤?????덉뒿?덈떎.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="exercises-section">
+            <h2>✏️ 실습 과제</h2>
+
+            <div class="exercise-item">
+                <h4>연습 1: 특정 숫자에서 중단</h4>
+                <p>1부터 세다가 사용자가 입력한 숫자에서 중단하세요.</p>
+                <div class="syntax-box">
+                    <code>stop = int(input("어디서 멈출까요? "))<br>
+<br>
+for i in range(1, 101):<br>
+    if i == stop:<br>
+        break<br>
+    print(i)</code>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <h4>연습 2: 3의 배수 제외</h4>
+                <p>1~20을 출력하되, 3의 배수는 continue로 건너뛰세요.</p>
+            </div>
+
+            <div class="exercise-item">
+                <h4>연습 3: 비밀번호 입력</h4>
+                <p>비밀번호가 맞을 때까지 계속 입력받으세요. (break 사용)</p>
+                <div class="syntax-box">
+                    <code>password = "1234"<br>
+<br>
+while True:<br>
+    user_input = input("비밀번호: ")<br>
+    if user_input == password:<br>
+        print("성공!")<br>
+        break<br>
+    else:<br>
+        print("틀렸습니다. 다시 시도하세요.")</code>
+                </div>
+            </div>
+        </div>
+
+        <div class="lesson-nav">
+            <a href="lesson11.html" class="nav-btn">← 이전: 11차시</a>
+            <a href="lesson13.html" class="nav-btn">다음: 13차시 리스트 →</a>
+        </div>
+    </div>
+    <script src="drive-api.js"></script>
+    <script src="auth.js"></script>
+    <script src="submission.js"></script>
+    <script src="python-app.js"></script>
+    <script src="lesson-common.js"></script>
+    <script>
+        // ?쒖텧 踰꾪듉 ?몃뱾??
+        function handleSubmit() {
+            handleLessonSubmit();
+        }
+    </script>
+</body>
+
+</html>

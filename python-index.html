@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python 코딩 수업 - 고등학교</title>
+    <meta name="description" content="고등학교 학생을 위한 Python 기본 문법 16차시 코딩 수업">
+    <link rel="stylesheet" href="python-styles.css">
+</head>
+
+<body>
+    <!-- User Profile Bar (shown when logged in) -->
+    <div class="user-profile" id="user-profile" style="display: none;">
+        <div class="user-avatar" id="user-avatar">👤</div>
+        <div class="user-info">
+            <div class="user-name" id="user-name-display"></div>
+            <div class="user-role" id="user-role-display"></div>
+        </div>
+        <a href="teacher-dashboard.html" class="btn btn-secondary teacher-only" style="margin-right: 1rem;">📊 대시보드</a>
+        <button class="btn btn-logout" onclick="logout()">로그아웃</button>
+    </div>
+    <div class="container">
+        <header class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Python 코딩 수업</h1>
+                <p class="hero-subtitle">고등학교 Python 기본 문법 · 16차시</p>
+                <p class="hero-description">
+                    웹 브라우저에서 직접 Python 코드를 작성하고 실행하며 배우는<br>
+                    실습 중심의 코딩 교육 과정입니다.
+                </p>
+            </div>
+        </header>
+
+        <!-- Progress Card (for students) -->
+        <div class="progress-card" id="progress-card" style="display: none;">
+            <h3>📈 내 진도 현황</h3>
+            <div class="progress-text">
+                <span id="progress-completed">0</span>
+                <span id="progress-percentage">0%</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar" style="width: 0%;">0%</div>
+            </div>
+        </div>
+
+        <section class="course-info">
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">🎯</div>
+                    <h3>수업 목표</h3>
+                    <p>Python 기본 문법을 이해하고 간단한 프로그램을 작성할 수 있다</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">⚡</div>
+                    <h3>실습 비중</h3>
+                    <p>이론 20% / 실습 80%</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">💻</div>
+                    <h3>학습 환경</h3>
+                    <p>웹 브라우저에서 바로 실행</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="curriculum">
+            <h2 class="section-title">학습 과정</h2>
+            <p class="curriculum-flow">출력 → 변수 → 입력 → 조건 → 반복 → 자료구조 → 함수 → 종합</p>
+
+            <div class="lessons-grid">
+                <!-- Lessons 1-4: Basic Output and Variables -->
+                <a href="lesson01.html" class="lesson-card">
+                    <div class="lesson-number">01</div>
+                    <h3 class="lesson-title">코딩과 Python 이해</h3>
+                    <p class="lesson-desc">Python 실행과 print() 함수</p>
+                    <div class="lesson-tags">
+                        <span class="tag">print()</span>
+                    </div>
+                </a>
+
+                <a href="lesson02.html" class="lesson-card">
+                    <div class="lesson-number">02</div>
+                    <h3 class="lesson-title">출력 형식과 주석</h3>
+                    <p class="lesson-desc">다양한 출력 방법과 주석 작성</p>
+                    <div class="lesson-tags">
+                        <span class="tag">주석</span>
+                    </div>
+                </a>
+
+                <a href="lesson03.html" class="lesson-card">
+                    <div class="lesson-number">03</div>
+                    <h3 class="lesson-title">변수 개념</h3>
+                    <p class="lesson-desc">변수 선언과 사용</p>
+                    <div class="lesson-tags">
+                        <span class="tag">변수</span>
+                    </div>
+                </a>
+
+                <a href="lesson04.html" class="lesson-card">
+                    <div class="lesson-number">04</div>
+                    <h3 class="lesson-title">자료형</h3>
+                    <p class="lesson-desc">int, float, str, bool</p>
+                    <div class="lesson-tags">
+                        <span class="tag">자료형</span>
+                    </div>
+                </a>
+
+                <!-- Lessons 5-6: Input and Operators -->
+                <a href="lesson05.html" class="lesson-card">
+                    <div class="lesson-number">05</div>
+                    <h3 class="lesson-title">입력(input)</h3>
+                    <p class="lesson-desc">사용자 입력받기와 형 변환</p>
+                    <div class="lesson-tags">
+                        <span class="tag">input()</span>
+                        <span class="tag">int()</span>
+                    </div>
+                </a>
+
+                <a href="lesson06.html" class="lesson-card">
+                    <div class="lesson-number">06</div>
+                    <h3 class="lesson-title">연산자</h3>
+                    <p class="lesson-desc">산술/비교 연산자</p>
+                    <div class="lesson-tags">
+                        <span class="tag">+ - * /</span>
+                    </div>
+                </a>
+
+                <!-- Lessons 7-9: Conditionals -->
+                <a href="lesson07.html" class="lesson-card">
+                    <div class="lesson-number">07</div>
+                    <h3 class="lesson-title">조건문 if (기초)</h3>
+                    <p class="lesson-desc">조건에 따른 실행</p>
+                    <div class="lesson-tags">
+                        <span class="tag">if</span>
+                    </div>
+                </a>
+
+                <a href="lesson08.html" class="lesson-card">
+                    <div class="lesson-number">08</div>
+                    <h3 class="lesson-title">조건문 if ~ else</h3>
+                    <p class="lesson-desc">두 가지 경로 분기</p>
+                    <div class="lesson-tags">
+                        <span class="tag">if-else</span>
+                    </div>
+                </a>
+
+                <a href="lesson09.html" class="lesson-card">
+                    <div class="lesson-number">09</div>
+                    <h3 class="lesson-title">조건문 if ~ elif ~ else</h3>
+                    <p class="lesson-desc">다중 조건 분기</p>
+                    <div class="lesson-tags">
+                        <span class="tag">elif</span>
+                    </div>
+                </a>
+
+                <!-- Lessons 10-12: Loops -->
+                <a href="lesson10.html" class="lesson-card">
+                    <div class="lesson-number">10</div>
+                    <h3 class="lesson-title">반복문 for</h3>
+                    <p class="lesson-desc">범위 기반 반복</p>
+                    <div class="lesson-tags">
+                        <span class="tag">for</span>
+                        <span class="tag">range()</span>
+                    </div>
+                </a>
+
+                <a href="lesson11.html" class="lesson-card">
+                    <div class="lesson-number">11</div>
+                    <h3 class="lesson-title">반복문 while</h3>
+                    <p class="lesson-desc">조건 기반 반복</p>
+                    <div class="lesson-tags">
+                        <span class="tag">while</span>
+                    </div>
+                </a>
+
+                <a href="lesson12.html" class="lesson-card">
+                    <div class="lesson-number">12</div>
+                    <h3 class="lesson-title">반복 제어</h3>
+                    <p class="lesson-desc">break와 continue</p>
+                    <div class="lesson-tags">
+                        <span class="tag">break</span>
+                        <span class="tag">continue</span>
+                    </div>
+                </a>
+
+                <!-- Lessons 13-14: Lists -->
+                <a href="lesson13.html" class="lesson-card">
+                    <div class="lesson-number">13</div>
+                    <h3 class="lesson-title">리스트(list)</h3>
+                    <p class="lesson-desc">리스트 생성과 인덱싱</p>
+                    <div class="lesson-tags">
+                        <span class="tag">list</span>
+                        <span class="tag">[]</span>
+                    </div>
+                </a>
+
+                <a href="lesson14.html" class="lesson-card">
+                    <div class="lesson-number">14</div>
+                    <h3 class="lesson-title">리스트 + 반복문</h3>
+                    <p class="lesson-desc">리스트 순회와 처리</p>
+                    <div class="lesson-tags">
+                        <span class="tag">for in list</span>
+                    </div>
+                </a>
+
+                <!-- Lessons 15-16: Functions and Final -->
+                <a href="lesson15.html" class="lesson-card">
+                    <div class="lesson-number">15</div>
+                    <h3 class="lesson-title">함수(function)</h3>
+                    <p class="lesson-desc">함수 정의와 사용</p>
+                    <div class="lesson-tags">
+                        <span class="tag">def</span>
+                        <span class="tag">return</span>
+                    </div>
+                </a>
+
+                <a href="lesson16.html" class="lesson-card featured">
+                    <div class="lesson-number">16</div>
+                    <h3 class="lesson-title">종합 실습</h3>
+                    <p class="lesson-desc">배운 내용 종합 적용 프로젝트</p>
+                    <div class="lesson-tags">
+                        <span class="tag">프로젝트</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>고등학교 Python 코딩 수업 © 2026</p>
+        </footer>
+    </div>
+
+    <script src="drive-api.js"></script>
+    <script src="auth.js"></script>
+    <script src="submission.js"></script>
+    <script>
+        // 로그인 확인 및 리다이렉트
+        window.addEventListener('DOMContentLoaded', () => {
+            if (!requireAuth()) return;
+
+            const user = getCurrentUser();
+            if (user) {
+                // 사용자 프로필 표시
+                document.getElementById('user-profile').style.display = 'flex';
+                document.getElementById('user-name-display').textContent = user.name;
+                document.getElementById('user-role-display').textContent = user.role === 'teacher' ? '교사' : `학생 (${user.id})`;
+                document.getElementById('user-avatar').textContent = user.name.charAt(0);
+
+                // 교사용 UI 표시
+                if (user.role === 'teacher') {
+                    const teacherElements = document.querySelectorAll('.teacher-only');
+                    teacherElements.forEach(el => el.style.display = 'inline-block');
+                } else {
+                    // 학생 진도 표시
+                    const progress = getMyProgress();
+                    document.getElementById('progress-card').style.display = 'block';
+                    document.getElementById('progress-completed').textContent = `완료: ${progress.completed}/${progress.total}차시`;
+                    document.getElementById('progress-percentage').textContent = `${progress.percentage}%`;
+                    document.getElementById('progress-bar').style.width = `${progress.percentage}%`;
+                    document.getElementById('progress-bar').textContent = `${progress.percentage}%`;
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

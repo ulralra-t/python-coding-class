@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>교사 대시보드 - Python 코딩 수업</title>
+    <link rel="stylesheet" href="python-styles.css">
+</head>
+
+<body>
+    <!-- User Profile Bar -->
+    <div class="user-profile">
+        <div class="user-avatar">👨‍🏫</div>
+        <div class="user-info">
+            <div class="user-name" id="user-name-display"></div>
+            <div class="user-role">교사</div>
+        </div>
+        <a href="python-index.html" class="btn btn-secondary" style="margin-right: 1rem;">📚 메인으로</a>
+        <button class="btn btn-logout" onclick="logout()">로그아웃</button>
+    </div>
+
+    <div class="container">
+        <div class="dashboard- header">
+            <h1>📊 학생 관리 대시보드</h1>
+            <p>학생들의 학습 진도와 제출 현황을 확인하세요</p>
+        </div>
+
+        <!-- Dashboard Stats -->
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <div class="stat-value" id="total-students">0</div>
+                <div class="stat-label">총 학생 수</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="total-submissions">0</div>
+                <div class="stat-label">총 제출 수</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="avg-progress">0%</div>
+                <div class="stat-label">평균 진도율</div>
+            </div>
+        </div>
+
+        <!-- Student List Section -->
+        <section
+            style="background: var(--color-bg-card); padding: var(--space-lg); border-radius: var(--radius-md); margin-bottom: var(--space-lg);">
+            <h2 style="color: var(--color-primary-light); margin-bottom: var(--space-md);">👥 학생 목록</h2>
+
+            <div id="loading-message"
+                style="text-align: center; padding: var(--space-xl); color: var(--color-text-secondary);">
+                <p>데이터를 불러오는 중...</p>
+            </div>
+
+            <table class="data-table" id="student-table" style="display: none;">
+                <thead>
+                    <tr>
+                        <th>학번</th>
+                        <th>이름</th>
+                        <th>반</th>
+                        <th>진도율</th>
+                        <th>제출 현황</th>
+                        <th>상세</th>
+                    </tr>
+                </thead>
+                <tbody id="student-list">
+                    <!-- 동적으로 추가됨 -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Submissions Section -->
+        <section style="background: var(--color-bg-card); padding: var(--space-lg); border-radius: var(--radius-md);">
+            <h2 style="color: var(--color-primary-light); margin-bottom: var(--space-md);">📝 최근 제출 내역</h2>
+
+            <table class="data-table" id="submissions-table" style="display: none;">
+                <thead>
+                    <tr>
+                        <th>제출일</th>
+                        <th>학번</th>
+                        <th>차시</th>
+                        <th>파일명</th>
+                        <th>보기</th>
+                    </tr>
+                </thead>
+                <tbody id="submissions-list">
+                    <!-- 동적으로 추가됨 -->
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <!-- 코드 보기 모달 -->
+    <div id="code-modal"
+        style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); z-index: 9999; padding: var(--space-xl);">
+        <div
+            style="background: var(--color-bg-card); border-radius: var(--radius-lg); max-width: 900px; margin: 0 auto; max-height: 90vh; overflow: auto; padding: var(--space-xl);">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md);">
+                <h3 style="color: var(--color-primary-light);">제출 코드</h3>
+                <button class="btn btn-secondary" onclick="closeModal()">닫기</button>
+            </div>
+            <div id="modal-content"
+                style="background: var(--color-bg-dark); padding: var(--space-md); border-radius: var(--radius-sm); font-family: var(--font-mono); white-space: pre-wrap; overflow-x: auto;">
+            </div>
+        </div>
+    </div>
+
+    <script src="drive-api.js"></script>
+    <script src="auth.js"></script>
+    <script src="submission.js"></script>
+    <script>
+        // 교사 권한 확인
+        if (!requireTeacher()) {
+            // requireTeacher가 이미 리다이렉트 처리함
+        }
+
+        // 학생 목록 가져오기 (localStorage에서 - 테스트용)
+        async function loadStudentData() {
+            try {
+                // 실제로는 Google Drive API로 가져와야 하지만,
+                // 로컬 데이터도 함께 표시
+                const students = [];
+
+                // localStorage에서 모든 학생의 제출 데이터 가져오기
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    if (key.startsWith('submission_')) {
+                        const studentId = key.replace('submission_', '');
+                        const data = JSON.parse(localStorage.getItem(key));
+                        const submittedCount = Object.keys(data).filter(k => data[k].submitted).length;
+
+                        students.push({
+                            id: studentId,
+                            name: `학생 ${studentId}`,
+                            class: '1-1',
+                            progress: Math.round((submittedCount / 16) * 100),
+                            submissions: submittedCount
+                        });
+                    }
+                }
+
+                // Google Drive에서 학생 목록 가져오기
+                if (checkConfiguration()) {
+                    const result = await getAllStudents();
+                    if (result.success && result.students) {
+                        // Drive 데이터와 병합
+                        result.students.forEach(student => {
+                            const existing = students.find(s => s.id === student.studentId);
+                            if (!existing) {
+                                students.push({
+                                    id: student.studentId,
+                                    name: student.name,
+                                    class: student.class,
+                                    progress: 0,
+                                    submissions: 0
+                                });
+                            } else {
+                                existing.name = student.name;
+                                existing.class = student.class;
+                            }
+                        });
+                    }
+                }
+
+                return students;
+            } catch (error) {
+                console.error('Error loading student data:', error);
+                return [];
+            }
+        }
+
+        // 제출 내역 가져오기
+        async function loadSubmissions() {
+            try {
+                const submissions = [];
+
+                // Google Drive에서 제출 내역 가져오기
+                if (checkConfiguration()) {
+                    const result = await getAllSubmissions();
+                    if (result.success && result.submissions) {
+                        return result.submissions.sort((a, b) =>
+                            b.lastModified.localeCompare(a.lastModified)
+                        ).slice(0, 20); // 최근 20개만
+                    }
+                }
+
+                return submissions;
+            } catch (error) {
+                console.error('Error loading submissions:', error);
+                return [];
+            }
+        }
+
+        // 대시보드 초기화
+        async function initDashboard() {
+            const user = getCurrentUser();
+            if (user) {
+                document.getElementById('user-name-display').textContent = user.name;
+            }
+
+            document.getElementById('loading-message').style.display = 'block';
+
+            // 학생 데이터 로드
+            const students = await loadStudentData();
+
+            // 통계 업데이트
+            document.getElementById('total-students').textContent = students.length;
+
+            const totalSubmissions = students.reduce((sum, s) => sum + s.submissions, 0);
+            document.getElementById('total-submissions').textContent = totalSubmissions;
+
+            const avgProgress = students.length > 0
+                ? Math.round(students.reduce((sum, s) => sum + s.progress, 0) / students.length)
+                : 0;
+            document.getElementById('avg-progress').textContent = avgProgress + '%';
+
+            // 학생 목록 표시
+            const studentList = document.getElementById('student-list');
+            studentList.innerHTML = '';
+
+            students.forEach(student => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${student.id}</td>
+                    <td>${student.name}</td>
+                    <td>${student.class}</td>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div style="flex: 1; background: var(--color-bg-dark); height: 20px; border-radius: var(--radius-sm); overflow: hidden;">
+                                <div style="height: 100%; background: var(--gradient-primary); width: ${student.progress}%;"></div>
+                            </div>
+                            <span>${student.progress}%</span>
+                        </div>
+                    </td>
+                    <td>${student.submissions}/16</td>
+                    <td>
+                        <button class="btn btn-secondary" style="padding: 0.3rem 0.8rem; font-size: 0.85rem;" onclick="viewStudentDetail('${student.id}')">
+                            상세보기
+                        </button>
+                    </td>
+                `;
+                studentList.appendChild(row);
+            });
+
+            document.getElementById('loading-message').style.display = 'none';
+            document.getElementById('student-table').style.display = students.length > 0 ? 'table' : 'none';
+
+            // 제출 내역 로드
+            const submissions = await loadSubmissions();
+            const submissionsList = document.getElementById('submissions-list');
+            submissionsList.innerHTML = '';
+
+            submissions.forEach(sub => {
+                const row = document.createElement('tr');
+                const date = new Date(sub.lastModified);
+                row.innerHTML = `
+                    <td>${date.toLocaleDateString('ko-KR')} ${date.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}</td>
+                    <td>${sub.studentId}</td>
+                    <td>${sub.lessonId}</td>
+                    <td style="font-family: var(--font-mono); font-size: 0.9rem;">${sub.fileName}</td>
+                    <td>
+                        <button class="btn btn-secondary" style="padding: 0.3rem 0.8rem; font-size: 0.85rem;" onclick="viewCode('${sub.fileName}')">
+                            코드 보기
+                        </button>
+                    </td>
+                `;
+                submissionsList.appendChild(row);
+            });
+
+            document.getElementById('submissions-table').style.display = submissions.length > 0 ? 'table' : 'none';
+        }
+
+        // 학생 상세보기
+        function viewStudentDetail(studentId) {
+            alert(`학생 ${studentId}의 상세 정보 페이지는 개발 중입니다.`);
+        }
+
+        // 코드 보기
+        function viewCode(fileName) {
+            // 실제로는 Google Drive에서 파일 내용을 가져와야 함
+            document.getElementById('modal-content').textContent = `파일: ${fileName}\n\n실제 구현 시 Google Drive API를 통해\n제출된 코드 내용을 표시합니다.`;
+            document.getElementById('code-modal').style.display = 'block';
+        }
+
+        // 모달 닫기
+        function closeModal() {
+            document.getElementById('code-modal').style.display = 'none';
+        }
+
+        // 페이지 로드 시 초기화
+        window.addEventListener('DOMContentLoaded', initDashboard);
+    </script>
+</body>
+
+</html>

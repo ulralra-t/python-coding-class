@@ -1,0 +1,176 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>13차시: 리스트(list) - Python 코딩 수업</title>
+    <link rel="stylesheet" href="python-styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+
+<body data-lesson-id="13">
+    <div class="container">
+        <div class="lesson-header">
+            <div class="lesson-meta">
+                <span class="lesson-number-badge">13차시</span>
+                <a href="python-index.html" style="color: white; text-decoration: none;">← 목록으로</a>
+            </div>
+            <h1>리스트 (List)</h1>
+            <p>여러 개의 값을 하나의 변수에 저장하는 리스트를 배웁니다.</p>
+        </div>
+
+        <div class="lesson-objectives">
+            <h3>📚 학습 목표</h3>
+            <ul>
+                <li>리스트의 개념을 이해한다</li>
+                <li>리스트를 생성하고 값을 추가/삭제할 수 있다</li>
+                <li>인덱스를 사용해 리스트 요소에 접근할 수 있다</li>
+            </ul>
+        </div>
+
+        <div class="content-grid">
+            <div class="content-section">
+                <h2>💡 핵심 개념</h2>
+
+                <h3>리스트란?</h3>
+                <p><strong>리스트(List)</strong>는 여러 개의 값을 순서대로 저장하는 자료구조입니다.</p>
+
+                <div class="concept-diagram">scores = [80, 90, 70]
+                    index 0 1 2
+
+                    scores[0] → 80
+                    scores[1] → 90
+                    scores[2] → 70</div>
+
+                <h3>리스트 만들기</h3>
+                <div class="syntax-box">
+                    <code># 빈 리스트<br>
+empty = []<br>
+<br>
+# 숫자 리스트<br>
+scores = [80, 90, 70, 85]<br>
+<br>
+# 문자열 리스트<br>
+names = ["철수", "영희", "민수"]<br>
+<br>
+# 섞인 리스트<br>
+mixed = [1, "hello", 3.14, True]</code>
+                </div>
+
+                <h3>인덱스로 접근하기</h3>
+                <p>리스트의 각 요소는 0부터 시작하는 인덱스로 접근합니다.</p>
+                <div class="syntax-box">
+                    <code>fruits = ["사과", "바나나", "포도"]<br>
+<br>
+print(fruits[0])   # 사과<br>
+print(fruits[1])   # 바나나<br>
+print(fruits[2])   # 포도<br>
+print(fruits[-1])  # 포도 (뒤에서 첫번째)</code>
+                </div>
+
+                <h3>리스트 기본 연산</h3>
+                <div class="syntax-box">
+                    <code>nums = [1, 2, 3]<br>
+<br>
+# 요소 추가<br>
+nums.append(4)      # [1, 2, 3, 4]<br>
+<br>
+# 요소 삭제<br>
+nums.remove(2)      # [1, 3, 4]<br>
+<br>
+# 길이 확인<br>
+print(len(nums))    # 3<br>
+<br>
+# 요소 변경<br>
+nums[0] = 10        # [10, 3, 4]</code>
+                </div>
+            </div>
+
+            <div class="editor-container">
+                <div class="editor-header">
+                    <span class="editor-title">💻 코드 에디터</span>
+                    <div class="editor-controls">
+                        <button class="btn btn-secondary" onclick="resetCode()">↺ 초기화</button>
+                        <button class="btn btn-primary" onclick="runPythonCode()">▶ 실행</button>
+                    </div>
+                </div>
+                <textarea id="code-editor" class="code-editor"># 리스트 기본 사용법
+scores = [85, 90, 78, 92, 88]
+
+print("점수 목록:", scores)
+print("첫 번째 점수:", scores[0])
+print("마지막 점수:", scores[-1])
+print("점수 개수:", len(scores))
+
+# 합계 계산
+total = 0
+for score in scores:
+    total = total + score
+
+print("총점:", total)
+print("평균:", total / len(scores))
+</textarea>
+                <div class="output-container">
+                    <div class="output-header">📤 실행 결과</div>
+                    <pre id="output" class="output-content"></pre>
+                </div>
+                            <!-- Submit Section -->
+                <div class="submit-section">
+                    <button id="submit-btn" class="btn btn-submit" onclick="handleSubmit()">?뱾 ?쒖텧?섍린</button>
+                    <p style="color: var(--color-text-muted); font-size: 0.85rem; margin-top: 0.5rem; text-align: center;">肄붾뱶瑜??꾩꽦?????쒖텧?섎㈃ 援먯궗媛 ?뺤씤?????덉뒿?덈떎.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="exercises-section">
+            <h2>✏️ 실습 과제</h2>
+
+            <div class="exercise-item">
+                <h4>연습 1: 과일 목록 만들기</h4>
+                <p>좋아하는 과일 3개를 리스트에 저장하고 하나씩 출력하세요.</p>
+                <div class="syntax-box">
+                    <code>fruits = ["사과", "바나나", "포도"]<br>
+print(fruits[0])<br>
+print(fruits[1])<br>
+print(fruits[2])</code>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <h4>연습 2: 점수 합계</h4>
+                <p>점수 리스트를 만들고 for 문으로 합계를 계산하세요.</p>
+            </div>
+
+            <div class="exercise-item">
+                <h4>연습 3: 리스트 수정</h4>
+                <p>숫자 리스트를 만들고 append()로 숫자를 추가한 후 전체를 출력하세요.</p>
+                <div class="syntax-box">
+                    <code>nums = [1, 2, 3]<br>
+nums.append(4)<br>
+nums.append(5)<br>
+print(nums)  # [1, 2, 3, 4, 5]</code>
+                </div>
+            </div>
+        </div>
+
+        <div class="lesson-nav">
+            <a href="lesson12.html" class="nav-btn">← 이전: 12차시</a>
+            <a href="lesson14.html" class="nav-btn">다음: 14차시 리스트 + 반복문 →</a>
+        </div>
+    </div>
+    <script src="drive-api.js"></script>
+    <script src="auth.js"></script>
+    <script src="submission.js"></script>
+    <script src="python-app.js"></script>
+    <script src="lesson-common.js"></script>
+    <script>
+        // ?쒖텧 踰꾪듉 ?몃뱾??
+        function handleSubmit() {
+            handleLessonSubmit();
+        }
+    </script>
+</body>
+
+</html>

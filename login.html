@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로그인 - Python 코딩 수업</title>
+    <link rel="stylesheet" href="python-styles.css">
+</head>
+
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>🐍 Python 코딩 수업</h1>
+                <p>학생 관리 시스템</p>
+            </div>
+
+            <div class="tab-container">
+                <button class="tab-btn active" onclick="switchTab('login')">로그인</button>
+                <button class="tab-btn" onclick="switchTab('register')">회원가입</button>
+            </div>
+
+            <!-- 로그인 폼 -->
+            <form id="login-form" class="auth-form">
+                <div class="form-group">
+                    <label for="login-id">학번 / 교사 ID</label>
+                    <input type="text" id="login-id" placeholder="예: 20240001 또는 teacher01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">비밀번호</label>
+                    <input type="password" id="login-password" placeholder="비밀번호를 입력하세요" required>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="remember-me">
+                        <span>로그인 상태 유지</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-large">로그인</button>
+
+                <div class="form-footer">
+                    <p class="help-text">* 처음 사용하시나요? 회원가입 탭을 클릭하세요.</p>
+                </div>
+            </form>
+
+            <!-- 회원가입 폼 -->
+            <form id="register-form" class="auth-form" style="display: none;">
+                <div class="form-group">
+                    <label for="reg-student-id">학번</label>
+                    <input type="text" id="reg-student-id" placeholder="예: 20240001" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-name">이름</label>
+                    <input type="text" id="reg-name" placeholder="홍길동" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-class">반</label>
+                    <input type="text" id="reg-class" placeholder="예: 1-1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-password">비밀번호</label>
+                    <input type="password" id="reg-password" placeholder="비밀번호 (8자 이상)" required minlength="8">
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-password-confirm">비밀번호 확인</label>
+                    <input type="password" id="reg-password-confirm" placeholder="비밀번호 재입력" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-large">회원가입</button>
+
+                <div class="form-footer">
+                    <p class="help-text">* 학생만 회원가입 가능합니다. 교사는 관리자에게 문의하세요.</p>
+                </div>
+            </form>
+
+            <div id="login-message" class="message"></div>
+        </div>
+
+        <div class="login-info">
+            <h3>📌 안내사항</h3>
+            <ul>
+                <li>학생은 학번으로 로그인합니다</li>
+                <li>교사는 교사 ID로 로그인합니다</li>
+                <li>처음 사용하시는 학생은 회원가입을 먼저 해주세요</li>
+                <li>문제가 있으시면 담당 선생님께 문의하세요</li>
+            </ul>
+
+            <div class="demo-account">
+                <h4>테스트 계정</h4>
+                <p>학번: 20240001</p>
+                <p>비밀번호: password</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="drive-api.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        // 탭 전환
+        function switchTab(tab) {
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const tabs = document.querySelectorAll('.tab-btn');
+
+            tabs.forEach(btn => btn.classList.remove('active'));
+
+            if (tab === 'login') {
+                loginForm.style.display = 'block';
+                registerForm.style.display = 'none';
+                tabs[0].classList.add('active');
+            } else {
+                loginForm.style.display = 'none';
+                registerForm.style.display = 'block';
+                tabs[1].classList.add('active');
+            }
+
+            // 메시지 초기화
+            document.getElementById('login-message').textContent = '';
+        }
+
+        // 메시지 표시
+        function showMessage(message, type = 'error') {
+            const messageEl = document.getElementById('login-message');
+            messageEl.textContent = message;
+            messageEl.className = `message ${type}`;
+            messageEl.style.display = 'block';
+        }
+
+        // 로그인 폼 제출
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const id = document.getElementById('login-id').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            if (!id || !password) {
+                showMessage('아이디와 비밀번호를 입력하세요', 'error');
+                return;
+            }
+
+            // Google Apps Script 설정 확인
+            if (!checkConfiguration()) {
+                showMessage('⚠️ 시스템 설정이 완료되지 않았습니다. 관리자에게 문의하세요.', 'error');
+                return;
+            }
+
+            showMessage('로그인 중...', 'info');
+
+            try {
+                // 비밀번호 해싱
+                const hashedPassword = await hashPassword(password);
+
+                // 로그인 시도
+                const result = await login(id, hashedPassword);
+
+                if (result.success) {
+                    showMessage('로그인 성공! 이동 중...', 'success');
+
+                    // 역할에 따라 리다이렉트
+                    setTimeout(() => {
+                        if (result.user.role === 'teacher') {
+                            window.location.href = 'teacher-dashboard.html';
+                        } else {
+                            const returnUrl = localStorage.getItem('returnUrl');
+                            if (returnUrl) {
+                                localStorage.removeItem('returnUrl');
+                                window.location.href = returnUrl;
+                            } else {
+                                window.location.href = 'python-index.html';
+                            }
+                        }
+                    }, 1000);
+                } else {
+                    showMessage(result.error || '로그인 실패. 아이디와 비밀번호를 확인하세요.', 'error');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                showMessage('로그인 중 오류가 발생했습니다.', 'error');
+            }
+        });
+
+        // 회원가입 폼 제출
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const studentId = document.getElementById('reg-student-id').value.trim();
+            const name = document.getElementById('reg-name').value.trim();
+            const className = document.getElementById('reg-class').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const passwordConfirm = document.getElementById('reg-password-confirm').value;
+
+            // 유효성 검사
+            if (!studentId || !name || !className || !password) {
+                showMessage('모든 항목을 입력하세요', 'error');
+                return;
+            }
+
+            if (password !== passwordConfirm) {
+                showMessage('비밀번호가 일치하지 않습니다', 'error');
+                return;
+            }
+
+            if (password.length < 8) {
+                showMessage('비밀번호는 8자 이상이어야 합니다', 'error');
+                return;
+            }
+
+            // Google Apps Script 설정 확인
+            if (!checkConfiguration()) {
+                showMessage('⚠️ 시스템 설정이 완료되지 않았습니다. 관리자에게 문의하세요.', 'error');
+                return;
+            }
+
+            showMessage('회원가입 처리 중...', 'info');
+
+            try {
+                const result = await registerNewStudent(studentId, name, password, className);
+
+                if (result.success) {
+                    showMessage('회원가입 성공! 로그인 탭에서 로그인하세요.', 'success');
+
+                    // 폼 초기화
+                    document.getElementById('register-form').reset();
+
+                    // 로그인 탭으로 전환
+                    setTimeout(() => {
+                        switchTab('login');
+                        document.getElementById('login-id').value = studentId;
+                    }, 2000);
+                } else {
+                    showMessage(result.error || '회원가입 실패. 이미 사용 중인 학번일 수 있습니다.', 'error');
+                }
+            } catch (error) {
+                console.error('Register error:', error);
+                showMessage('회원가입 중 오류가 발생했습니다.', 'error');
+            }
+        });
+
+        // 이미 로그인된 경우 리다이렉트
+        window.addEventListener('DOMContentLoaded', () => {
+            if (isAuthenticated()) {
+                const user = getCurrentUser();
+                if (user.role === 'teacher') {
+                    window.location.href = 'teacher-dashboard.html';
+                } else {
+                    window.location.href = 'python-index.html';
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
